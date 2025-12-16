@@ -1,0 +1,96 @@
+<%- include("../partials/header", { titulo: "Login Paciente", bodyClass: "bg-image" }) %>
+
+<style>
+  /* Fondo del login */
+  body.bg-image {
+    background: url("https://media.gettyimages.com/id/2120556953/es/foto/hospital-tomados-de-la-mano-y-en-cama-con-el-m%C3%A9dico-apoyo-y-atenci%C3%B3n-juntos-en-una-cl%C3%ADnica.jpg?s=1024x1024&w=gi&k=20&c=ZzAijaZs63AlcDaZJ2s8TYf_n-Gut2D9CZeXSbybAjc=")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  /* Caja de login con vidrio */
+  .login-box {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-radius: 22px;
+    padding: 40px;
+    max-width: 420px;
+    margin: 80px auto;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+  }
+
+  .login-box:hover {
+    background: rgba(255,255,255,0.28);
+    transform: scale(1.02);
+  }
+
+  /* Inputs */
+  .form-control {
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 1.05rem;
+  }
+
+  /* Botón */
+  .btn-login {
+    background: #0d6efd;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    width: 100%;
+    color: white;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    background: #0952b3;
+    transform: scale(1.03);
+  }
+
+  /* Enlace */
+  a {
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="login-box text-center text-white">
+  <i class="bi bi-person-circle" style="font-size: 60px;"></i>
+
+  <h2 class="fw-bold mt-3 mb-4">Iniciar Sesión</h2>
+
+  <form action="/paciente/login" method="POST">
+
+    <input type="email" 
+           name="correo" 
+           class="form-control mb-3" 
+           placeholder="Correo electrónico" 
+           required>
+
+    <input type="password" 
+           name="contrasena" 
+           class="form-control mb-4" 
+           placeholder="Contraseña" 
+           required>
+
+    <button type="submit" class="btn btn-login">
+      <i class="bi bi-box-arrow-in-right me-2"></i>
+      Ingresar
+    </button>
+
+  </form>
+
+  <p class="mt-4">
+    ¿No tienes cuenta?
+    <a href="/paciente/registro">Regístrate aquí</a>
+  </p>
+</div>
+
+<%- include("../partials/footer") %>

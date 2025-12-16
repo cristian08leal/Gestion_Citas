@@ -1,0 +1,125 @@
+<%- include("../partials/header", { titulo: "Panel del Paciente", bodyClass: "bg-image" }) %>
+
+<style>
+  body.bg-image {
+    background: url("https://media.gettyimages.com/id/2120556953/es/foto/hospital-tomados-de-la-mano-y-en-cama-con-el-m%C3%A9dico-apoyo-y-atenci%C3%B3n-juntos-en-una-cl%C3%ADnica.jpg?s=1024x1024&w=gi&k=20&c=ZzAijaZs63AlcDaZJ2s8TYf_n-Gut2D9CZeXSbybAjc=")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  .glass-card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  table {
+    background: rgba(255,255,255,0.10);
+    border-radius: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  th {
+    background: rgba(13, 110, 253, 0.8);
+    color: white !important;
+    padding: 12px;
+  }
+
+  td {
+    background: rgba(255,255,255,0.35);
+    padding: 12px;
+  }
+
+  .badge {
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: bold;
+  }
+
+  .Pendiente { background: #ffc107; }
+  .Aceptada { background: #28a745; color: white; }
+  .Reprogramada { background: #17a2b8; color: white; }
+  .Cancelada { background: #dc3545; color: white; }
+
+  .btn-main {
+    background: #0d6efd;
+    border-radius: 12px;
+    padding: 12px 18px;
+    color: white !important;
+    font-weight: bold;
+    transition: .2s;
+  }
+
+  .btn-main:hover {
+    background: #0952b3;
+    transform: scale(1.02);
+  }
+</style>
+
+<div class="glass-card mt-4">
+
+  <h2 class="text-white fw-bold mb-4">
+    <i class="bi bi-person-badge me-2"></i> Bienvenido <%= nombre %>
+  </h2>
+
+  <a href="/paciente/solicitar" class="btn btn-main mb-3">
+    <i class="bi bi-calendar-plus me-2"></i> Solicitar nueva cita
+  </a>
+
+  <a href="/logout" class="btn btn-danger float-end">
+    <i class="bi bi-box-arrow-right"></i> Salir
+  </a>
+
+  <h4 class="text-light mt-5 mb-3">Tus citas</h4>
+
+  <table class="table table-bordered table-striped text-center shadow">
+    <thead>
+      <tr>
+        <th>Médico</th>
+        <th>Especialidad</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% citas.forEach(c => { %>
+        <tr>
+          <td><%= c.medico %> <%= c.medico_apellido %></td>
+          <td><%= c.especialidad %></td>
+          <td><%= c.fecha_cita.toLocaleString() %></td>
+
+          <td>
+            <span class="badge <%= c.estado %>">
+              <%= c.estado %>
+            </span>
+          </td>
+
+          <td>
+            <% if (c.estado === "Reprogramada") { %>
+              <a class="btn btn-success btn-sm" href="/paciente/aceptar-reprogramada/<%= c.id %>">
+                Aceptar
+              </a>
+              <a class="btn btn-danger btn-sm" href="/paciente/rechazar-reprogramada/<%= c.id %>">
+                Rechazar
+              </a>
+
+            <% } else { %>
+              <span class="text-muted">—</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+
+  </table>
+
+</div>
+
+<%- include("../partials/footer") %>

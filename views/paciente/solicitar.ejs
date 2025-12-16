@@ -1,0 +1,90 @@
+<%- include("../partials/header", { titulo: "Solicitar Cita", bodyClass: "bg-image" }) %>
+
+<style>
+  body.bg-image {
+    background: url("https://media.gettyimages.com/id/2120556953/es/foto/hospital-tomados-de-la-mano-y-en-cama-con-el-m%C3%A9dico-apoyo-y-atenci%C3%B3n-juntos-en-una-cl%C3%ADnica.jpg?s=1024x1024&w=gi&k=20&c=ZzAijaZs63AlcDaZJ2s8TYf_n-Gut2D9CZeXSbybAjc=")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  .glass-box {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 50px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.20);
+  }
+
+  .form-control {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .btn-primary {
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    background: #0d6efd;
+    border: none;
+    transition: .3s;
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.03);
+    background: #0056d2;
+  }
+
+  label {
+    font-weight: bold;
+    color: white;
+  }
+
+  h2 {
+    color: white;
+    text-shadow: 0 0 6px rgba(0,0,0,0.5);
+  }
+
+</style>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 glass-box">
+
+    <h2 class="text-center mb-4">
+      <i class="bi bi-calendar-check"></i> Solicitar Cita
+    </h2>
+
+    <form action="/paciente/guardar-cita" method="POST">
+
+      <div class="mb-3">
+        <label>Selecciona un Médico</label>
+        <select class="form-control" name="medico_turno_id" required>
+          <option value="" disabled selected>Elige un médico</option>
+
+          <% medicos.forEach(m => { %>
+            <option value="<%= m.id %>">
+              <%= m.nombre %> <%= m.apellido %> — <%= m.especialidad %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label>Fecha de la cita</label>
+        <input type="datetime-local" class="form-control" name="fecha_cita" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="bi bi-check-circle me-2"></i> Solicitar Cita
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<%- include("../partials/footer") %>

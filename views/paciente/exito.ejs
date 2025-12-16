@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cita Registrada</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f5;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      width: 420px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #28a745;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 17px;
+      color: #333;
+    }
+
+    .fecha {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 5px;
+      color: #0078D7;
+    }
+
+    .btn {
+      display: block;
+      padding: 12px;
+      text-decoration: none;
+      color: white;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    .dashboard {
+      background: #0078D7;
+    }
+
+    .nueva {
+      background: #28a745;
+    }
+
+    .btn:hover {
+      opacity: .85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>✅ ¡Cita Registrada!</h1>
+
+    <p>Tu cita para <strong><%= nombre %></strong> ha sido registrada exitosamente.</p>
+
+    <p class="fecha">
+      📅 Fecha: <%= new Date(fecha).toLocaleString() %>
+    </p>
+
+    <a href="/paciente/dashboard" class="btn dashboard">📋 Volver al Panel</a>
+
+    <a href="/paciente/solicitar" class="btn nueva">➕ Solicitar otra Cita</a>
+
+  </div>
+
+</body>
+</html>

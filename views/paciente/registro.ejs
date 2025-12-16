@@ -1,0 +1,92 @@
+<%- include("../partials/header", { titulo: "Registro de Paciente", bodyClass: "bg-image" }) %>
+
+<style>
+  body.bg-image {
+    background: url("https://media.gettyimages.com/id/2120556953/es/foto/hospital-tomados-de-la-mano-y-en-cama-con-el-m%C3%A9dico-apoyo-y-atenci%C3%B3n-juntos-en-una-cl%C3%ADnica.jpg?s=1024x1024&w=gi&k=20&c=ZzAijaZs63AlcDaZJ2s8TYf_n-Gut2D9CZeXSbybAjc=")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  .register-box {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 450px;
+    margin: 70px auto;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: 0.3s;
+  }
+
+  .register-box:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.02);
+  }
+
+  .form-control {
+    border-radius: 12px !important;
+    padding: 14px;
+    font-size: 1.05rem;
+  }
+
+  .btn-register {
+    background: #007aff;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    width: 100%;
+    transition: 0.3s;
+    color: white;
+  }
+
+  .btn-register:hover {
+    background: #005fcc;
+    transform: scale(1.03);
+  }
+
+  a {
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="register-box text-center text-white">
+
+  <i class="bi bi-person-plus-fill" style="font-size: 60px;"></i>
+
+  <h2 class="fw-bold mt-3 mb-4">Registro de Paciente</h2>
+
+  <form action="/paciente/registro" method="POST">
+
+    <input type="text" name="nombre" 
+           class="form-control mb-3" placeholder="Nombre" required>
+
+    <input type="text" name="apellido" 
+           class="form-control mb-3" placeholder="Apellido" required>
+
+    <input type="email" name="correo" 
+           class="form-control mb-3" placeholder="Correo electrónico" required>
+
+    <input type="password" name="contrasena" 
+           class="form-control mb-4" placeholder="Contraseña" required>
+
+    <button type="submit" class="btn btn-register">
+      <i class="bi bi-check-circle me-2"></i> Registrarme
+    </button>
+
+  </form>
+
+  <p class="mt-4">
+    ¿Ya tienes cuenta?
+    <a href="/paciente/login">Inicia sesión</a>
+  </p>
+
+</div>
+
+<%- include("../partials/footer") %>

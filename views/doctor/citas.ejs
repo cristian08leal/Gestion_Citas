@@ -1,0 +1,149 @@
+<%- include("../partials/header", { 
+  titulo: "Citas del Doctor", 
+  bodyClass: "bg-image-doctor" 
+}) %>
+
+<style>
+
+  /* Fondo por si el header no lo cargó */
+  body.bg-image-doctor {
+    background: url("https://media.gettyimages.com/id/1424868032/es/foto/close-up-of-a-doctors-gown-with-stethoscope.jpg?s=1024x1024&w=gi&k=20&c=WlKrgVLsmeyBTnX-E62QyuOzApdRy38jJPAxel8GIHY=")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  .glass-box {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+  }
+
+  table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+  }
+
+  th {
+    background: #0d6efd !important;
+    color: white;
+  }
+
+  .btn-rounded {
+    border-radius: 10px;
+  }
+
+  .logout-btn {
+    background: #dc3545;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+  }
+
+  .estado {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+  }
+  .Pendiente { background: #ffc107; color: black !important; }
+  .Aceptada { background: #28a745; }
+  .Atendida { background: #6c757d; }
+  .Cancelada { background: #dc3545; }
+  .Reprogramada { background: #17a2b8; }
+
+</style>
+
+<div class="row mb-3">
+  <div class="col text-end">
+    <a href="/logout" class="logout-btn">
+      <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+    </a>
+  </div>
+</div>
+
+<div class="glass-box">
+
+  <h1 class="fw-bold mb-4 text-white">
+    📋 Citas del Doctor <%= doctor.nombre %> <%= doctor.apellido %>
+  </h1>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Especialidad</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+    <% citas.forEach(c => { %>
+      <tr>
+        <td><%= c.paciente %> <%= c.paciente_apellido %></td>
+        <td><%= c.especialidad %></td>
+        <td><%= c.fecha_cita.toLocaleString() %></td>
+
+        <td>
+          <span class="estado <%= c.estado %>"><%= c.estado %></span>
+        </td>
+
+        <td>
+
+          <% if (c.estado === "Pendiente") { %>
+
+            <form action="/doctor/cita-aceptada/<%= c.id %>" method="POST" style="display:inline;">
+              <button class="btn btn-success btn-sm btn-rounded">Aceptar</button>
+            </form>
+
+            <a class="btn btn-primary btn-sm btn-rounded" href="/doctor/reprogramar/<%= c.id %>">
+              Reprogramar
+            </a>
+
+            <form action="/doctor/cita-cancelar/<%= c.id %>" method="POST" style="display:inline;">
+              <button class="btn btn-danger btn-sm btn-rounded">Cancelar</button>
+            </form>
+
+          <% } else if (c.estado === "Aceptada") { %>
+
+            <form action="/doctor/cita-atendida/<%= c.id %>" method="POST" style="display:inline;">
+              <button class="btn btn-secondary btn-sm btn-rounded">Marcar como atendida</button>
+            </form>
+
+          <% } else if (c.estado === "Reprogramada") { %>
+
+            <form action="/doctor/cita-aceptada/<%= c.id %>" method="POST" style="display:inline;">
+              <button class="btn btn-success btn-sm btn-rounded">Aceptar nueva fecha</button>
+            </form>
+
+            <form action="/doctor/cita-cancelar/<%= c.id %>" method="POST" style="display:inline;">
+              <button class="btn btn-danger btn-sm btn-rounded">Cancelar</button>
+            </form>
+
+          <% } else if (c.estado === "Atendida") { %>
+
+            <form action="/doctor/cita-eliminar/<%= c.id %>" method="POST" style="display:inline;">
+              <button class="btn btn-dark btn-sm btn-rounded">Eliminar</button>
+            </form>
+
+          <% } else { %>
+            <em>—</em>
+          <% } %>
+
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+
+</div>
+
+<%- include("../partials/footer") %>

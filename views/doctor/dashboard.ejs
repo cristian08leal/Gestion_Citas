@@ -1,0 +1,62 @@
+<%- include("../partials/header", { titulo: "Panel del Doctor", bodyClass: "bg-image" }) %>
+
+<style>
+  body.bg-image {
+    background: url("https://media.gettyimages.com/id/1424868032/es/foto/close-up-of-a-doctors-gown-with-stethoscope.jpg?s=1024x1024&w=gi&k=20&c=WlKrgVLsmeyBTnX-E62QyuOzApdRy38jJPAxel8GIHY=")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  .glass-box {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 35px;
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.20);
+  }
+
+  .btn-main {
+    background: #198754;
+    color: white;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    transition: .2s;
+  }
+
+  .btn-main:hover {
+    background: #146c43;
+    transform: scale(1.02);
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.30);
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0d6efd;
+  }
+</style>
+
+<div class="glass-box mt-5">
+
+  <h2 class="fw-bold text-white mb-4">
+    <i class="bi bi-person-video2 me-2"></i>
+    Bienvenido Dr. <%= doctor.nombre %> <%= doctor.apellido %>
+  </h2>
+
+  <div class="stat-box mb-4">
+    <i class="bi bi-journal-medical me-2"></i>
+    Total de citas asignadas: <%= total_citas %>
+  </div>
+
+  <a href="/doctor/citas" class="btn btn-main">
+    <i class="bi bi-calendar-week me-2"></i> Ver todas mis citas
+  </a>
+
+</div>
+
+<%- include("../partials/footer") %>

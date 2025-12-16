@@ -1,0 +1,82 @@
+<%- include("partials/header", { titulo: "Inicio", bodyClass: "bg-image" }) %>
+
+<style>
+
+  /* Fondo con imagen activado por bodyClass */
+  body.bg-image {
+    background: url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=80")
+                no-repeat center center fixed !important;
+    background-size: cover !important;
+  }
+
+  /* Caja tipo glass */
+  .glass-box {
+    background: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    border-radius: 20px;
+    padding: 40px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transition: all 0.25s ease-in-out;
+  }
+
+  .glass-box:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: scale(1.01);
+  }
+
+  .btn-rounded {
+    border-radius: 50px;
+    padding: 13px;
+    font-size: 1.1rem;
+  }
+
+</style>
+
+<!-- Contenido dentro del container abierto en el header -->
+<div class="row justify-content-center mt-5 mb-5">
+  <div class="col-md-6 glass-box text-center">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png"
+         width="110"
+         class="mb-4"
+         alt="Logo">
+
+    <h1 class="fw-bold mb-3 text-dark">Sistema de Citas Médicas</h1>
+
+    <p class="text-dark fs-5 mb-4">
+      Selecciona tu tipo de usuario para continuar
+    </p>
+
+    <div class="d-flex flex-column gap-3">
+
+      <!-- BOTÓN PACIENTE -->
+      <a href="/paciente/login"
+         class="btn btn-primary btn-lg btn-rounded shadow-sm">
+        <i class="bi bi-person-circle me-2"></i>
+        Soy Paciente
+      </a>
+
+      <!-- BOTÓN DOCTOR -->
+      <a href="/doctor/login"
+         class="btn btn-success btn-lg btn-rounded shadow-sm">
+        <i class="bi bi-heart-pulse-fill me-2"></i>
+        Soy Doctor
+      </a>
+
+      <!-- NUEVO: MÓDULO APIs + MongoDB -->
+      <a href="/medicamentos"
+         class="btn btn-dark btn-lg btn-rounded shadow-sm">
+        <i class="bi bi-capsule me-2"></i>
+        Medicamentos (APIs)
+      </a>
+
+    </div>
+
+  </div>
+</div>
+
+<%- include("partials/footer") %>
